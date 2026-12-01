@@ -1,0 +1,52 @@
+KAYFA ACADEMY — AGENTIC AI DIPLOMA
+Session 03 — Prompt Engineering, Agent Reliability & Guardrails
+==============================================================================
+
+4. WEEKLY PRACTICAL TASK 3 — PROMPT REPAIR, HARDENING & A FIRST GUARDRAIL
+=========================================================================
+
+Task 3 — Prompt repair, hardening & a first guardrail (Difficulty: Beginner+)
+-----------------------------------------------------------------------------
+Context. Your Task 2 agent works, but you haven't measured how consistent or how safe it is. This
+week you repair broken prompts, harden your own agent, prove the improvement with a test table, and
+give it a first guardrail.
+
+The three broken prompts to repair
+
+1. Vague role (a gym's assistant for memberships and class bookings): "You are helpful. Answer questions."
+2. No format rules (a café wants every review summary in the same shape for a weekly report): "Summarize this customer review."
+3. Ambiguous, conflicting instructions (a university course-information assistant): "Be brief but explain everything in detail. Use bullet points unless paragraphs are better. Answer questions about our courses and anything else."
+
+Requirements
+
+[ ] Rewrite the 3 broken prompts (role, scope, explicit rules, format, fallback), each with a one-line note on what you fixed.
+[ ] Write a hardened system prompt for your Task 2 agent that forces a consistent Markdown reply format, uses delimiters around user input and includes 2 few-shot examples.
+[ ] Test before vs after on at least 6 tricky inputs (including 2 injection attempts) and fill a consistency table.
+[ ] Add guardrails.py with check_input(text) -> tuple[bool, str] and mask_pii(text) -> str (emails, phone numbers, card-like numbers), wired into your agent.
+[ ] Log every turn to a file with PII masked; no API key in code or logs.
+[ ] Show 2 injection attempts that your guardrail stops.
+
+Deliverables: before/after prompts (a short prompts.md is fine), before/after transcripts, the
+consistency table, your guardrail and agent code, and a log excerpt showing masked PII and 2 blocked attempts.
+
+Due: before Session 4.
+
+Grading rubric
+--------------
+
+| Criterion | Points | What earns full marks |
+|---|---|---|
+| It works | 4 | Hardened agent runs end to end; at least 2 injection attempts blocked (transcript + log); PII masked in the log |
+| Requirements met | 3 | 3 repaired prompts with notes · Markdown template + delimiters + 2 examples · consistency table (6+ inputs) · check_input and mask_pii with the given signatures |
+| Code quality | 2 | Small functions with type hints and docstrings, commented patterns, no secrets in code or logs |
+| Submission complete | 1 | Prompts, transcripts, table, code and log excerpt all included |
+| Total | 10 | |
+
+Hints
+-----
+
+- Record the "before" transcript first, before you change anything. You can't rebuild it afterwards.
+- Harden one thing at a time and re-run the same inputs; the table tells you which change helped.
+- Test regexes without the LLM: put assert lines under if __name__ == "__main__": and run the file.
+- Mask card numbers before phone numbers: a card number also looks like a long phone number.
+- A refusal is a success. Keep it short, friendly and in the agent's normal voice.
