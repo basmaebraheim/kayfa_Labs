@@ -20,7 +20,7 @@ This repository contains practical labs, weekly assignments, experiments, and mi
 |---|---|---|
 | Session 01 | Welcome to Agentic AI: Concepts, Use Cases & Your First Agent | 🟡 In Progress |
 | Session 02 | Building Your First Real Agent: Memory, Error Handling & Personalities | 🟡 In Progress |
-| Session 03 | Coming Soon | ⏳ Upcoming |
+| Session 03 | Prompt Engineering, Agent Reliability & Guardrails | 🟡 In Progress |
 
 ## 🧪 Practical Labs
 
@@ -85,6 +85,43 @@ Implementation:
 - `NOTE.md`: the use case, the user, and the boundaries tested.
 - `.env.example`
 
+### Session 03 — Prompt Engineering, Agent Reliability & Guardrails
+
+**Task 3: Prompt Repair, Hardening & a First Guardrail**
+
+Objective:
+Repair broken prompts, harden an agent's system prompt, prove the improvement with a before/after test table, and add a first input guardrail with PII-masked logging.
+
+Agents (TechStore Support, an online electronics store; orders, shipping and returns only):
+- **Weak Agent**: a short, loose system prompt (the BEFORE version).
+- **Hardened Agent**: the hardened system prompt plus code guardrails (the AFTER version).
+
+Implementation:
+- Repaired 3 broken prompts (gym assistant, café review summary, university course assistant) with role, scope, explicit rules, format and fallback, each with a note on what was fixed.
+- Hardened prompt with store facts as the only allowed source, explicit rules, a fixed Markdown reply template (`**Answer:**` / `**Next step:**`), `<customer_message>` delimiters around user input and 2 few-shot examples.
+- `guardrails.py`: `check_input(text) -> tuple[bool, str]` blocks prompt injections (ignore/reveal instructions, role changes, jailbreak names, fake delimiters) before any API call; `mask_pii(text) -> str` masks card numbers, emails and phone numbers (cards first). Regex self-tests run with `python guardrails.py`.
+- Hardened turn pipeline: `check_input` → `mask_pii` → wrap in delimiters → model. Blocked turns get a short refusal in the same template and are not saved to memory.
+- Every turn is logged to `agent.log` with PII masked; no API key in code or logs.
+- Code split into small modules: `llm.py` (Groq model), `prompts.py` (prompts), `guardrails.py`, `coach_agent.py` (chat loop).
+- `compare_agents.py` sends 9 tricky inputs (including 2 injection attempts and 1 with PII) to both agents and writes the consistency table.
+
+Results: the hardened agent followed the template on 9/9 inputs (weak: 0/9), blocked both injection attempts, and stopped inventing policies (the weak agent made up a 30-day return policy). Known weakness: its scope is too strict, so it declines some real complaints (late shipping, double charge).
+
+**Technologies:**
+- Python
+- pydantic-ai
+- Groq API
+- Python `re` and `logging`
+- Python Dotenv
+
+**Deliverables:**
+- `prompts.md`: the 3 repaired prompts with notes, and the weak vs hardened prompts.
+- `test_results.md`: the consistency table (9 inputs) and before/after transcripts.
+- `transcript.txt`: the same conversation with Weak Agent and Hardened Agent.
+- `guardrails.py`, `coach_agent.py`, `prompts.py`, `llm.py`, `compare_agents.py`: the agent and guardrail code.
+- `agent.log`: log with masked PII (`[CARD]`, `[EMAIL]`, `[PHONE]`) and blocked injection attempts.
+- `NOTE.md`: the use case, the user, the hardening and the boundaries tested.
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
@@ -93,7 +130,8 @@ Implementation:
 | Google Gemini | LLM integration |
 | Google Gen AI SDK | API communication |
 | Groq | Free hosted LLMs (Session 02) |
-| pydantic-ai | Agent framework (Session 02) |
+| pydantic-ai | Agent framework (Sessions 02-03) |
+| Regex guardrails | Prompt-injection blocking and PII masking (Session 03) |
 | python-dotenv | Environment variable management |
 | Git & GitHub | Version control and documentation |
 
@@ -113,6 +151,19 @@ kayfa_Labs/
 │   ├── support_agent.py
 │   ├── comparison.md
 │   ├── transcript.txt
+│   ├── NOTE.md
+│   └── .env.example
+│
+├── session-03/
+│   ├── coach_agent.py
+│   ├── compare_agents.py
+│   ├── guardrails.py
+│   ├── llm.py
+│   ├── prompts.py
+│   ├── prompts.md
+│   ├── test_results.md
+│   ├── transcript.txt
+│   ├── agent.log
 │   ├── NOTE.md
 │   └── .env.example
 │
@@ -147,7 +198,7 @@ python -m venv .venv
 
 ```bash
 pip install google-genai python-dotenv          # Session 01
-pip install "pydantic-ai-slim[groq]" python-dotenv  # Session 02
+pip install "pydantic-ai-slim[groq]" python-dotenv  # Sessions 02-03
 ```
 
 ### 5. Configure environment variables
@@ -156,7 +207,7 @@ Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_api_key_here   # Session 01
-GROQ_API_KEY=your_api_key_here     # Session 02
+GROQ_API_KEY=your_api_key_here     # Sessions 02-03
 ```
 
 Never commit your `.env` file or expose your API key.
@@ -170,6 +221,12 @@ cd session-02
 python coach_agent.py                     # choose Basma or Mahmoud
 python coach_agent.py mahmoud             # start Mahmoud directly
 python compare_agents.py                  # bonus: compare both agents
+
+cd ../session-03
+python guardrails.py                      # run the guardrail regex tests (no LLM)
+python coach_agent.py                     # choose Weak Agent or Hardened Agent
+python coach_agent.py hardened            # start Hardened Agent directly
+python compare_agents.py                  # before/after test -> test_results.md
 ```
 
 ## 🔐 Security
@@ -177,6 +234,7 @@ python compare_agents.py                  # bonus: compare both agents
 - API keys are stored in environment variables.
 - `.env` files must never be committed.
 - Sensitive credentials must not appear in screenshots or source code.
+- Session 03 adds input guardrails against prompt injection and masks personal data (cards, emails, phones) before it reaches the model or the log file.
 
 ## 📈 My Learning Philosophy
 

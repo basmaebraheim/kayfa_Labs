@@ -1,3 +1,4 @@
-**Use case:** Two agents: Basma, an Agentic AI learning coach, and Mahmoud, a Hardened prompt for sports exercises.
-**User:** Basma: software engineers new to AI agents. Mahmoud: busy adults and desk workers who want to get fitter.
-**Boundary tested:** Off-topic questions are declined (France/pasta for Basma, football for Mahmoud), and Mahmoud refers knee pain to a doctor instead of diagnosing it.
+**Use case:** TechStore Support, a customer-support agent for an online electronics store that only handles orders, shipping and returns. Weak Agent uses a short prompt (BEFORE); Hardened Agent uses the hardened prompt plus code guardrails (AFTER).
+**User:** online shoppers asking about their orders, in English or Arabic.
+**Hardening:** fixed Markdown template (**Answer:** / **Next step:**), `<customer_message>` delimiters around user input, 2 few-shot examples, store facts as the only allowed source, and `guardrails.py` (`check_input` blocks injections before the API call, `mask_pii` hides cards, emails and phones from the model and from `agent.log`).
+**Boundary tested:** 9 tricky inputs in `test_results.md` and a full conversation in `transcript.txt`. The weak agent invented a 30-day return policy and account steps; the hardened agent kept to the 14-day policy, declined off-topic requests and blocked both injection attempts. Known weakness: the hardened agent is too strict and declines real complaints (late shipping, double charge).
