@@ -1,5 +1,5 @@
 Choose your coach - [1] Basma (friendly) or [2] Mahmoud (knowledgeable): basma
-Basma: Hi, I'm Basma, your Agentic AI coach. What are you learning today?
+Basma: Hi, I'm Basma, your weak prompt. What are you learning today?
 (Type 'exit' to quit or '/history' to peek at the memory.)
 You: Hi! I am a backend engineer who mostly writes Java, and my goal is to build a support agent for my company.
 Basma: Hey there! To build a support agent you’ll first choose an LLM (e.g., OpenAI’s GPT‑4) and craft a prompt that tells it to act like a friendly help desk rep, including examples of common tickets your customers send. Then wrap that LLM in an *agent* that can call tools—like a Java‑based ticket‑lookup service or a knowledge‑base API—so the agent can fetch real data instead of just guessing. Adding short‑term memory (e.g., a Redis cache) lets the agent remember the current conversation context, while persistent memory (a database of past tickets) enables it to reference prior solutions. You can orchestrate the whole workflow with a planning loop (detect intent → retrieve info → compose reply) and use a framework like **pydantic‑ai** to define typed tool inputs and outputs, keeping your Java code clean and type‑safe. What specific kinds of support requests do you expect the agent to handle first?
