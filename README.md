@@ -21,6 +21,7 @@ This repository contains practical labs, weekly assignments, experiments, and mi
 | Session 01 | Welcome to Agentic AI: Concepts, Use Cases & Your First Agent | 🟡 In Progress |
 | Session 02 | Building Your First Real Agent: Memory, Error Handling & Personalities | 🟡 In Progress |
 | Session 03 | Prompt Engineering, Agent Reliability & Guardrails | 🟡 In Progress |
+| Session 04 | Structured Outputs with Pydantic AI | 🟡 In Progress |
 
 ## 🧪 Practical Labs
 
@@ -122,6 +123,40 @@ Results: the hardened agent followed the template on 9/9 inputs (weak: 0/9), blo
 - `agent.log`: log with masked PII (`[CARD]`, `[EMAIL]`, `[PHONE]`) and blocked injection attempts.
 - `NOTE.md`: the use case, the user, the hardening and the boundaries tested.
 
+### Session 04 — Structured Outputs with Pydantic AI
+
+**Task 4: Schema-Validated Agent**
+
+Objective:
+Make the agent return a validated object that code can trust instead of free text, plus a human-friendly Markdown report rendered from that object.
+
+Domain: **CV screener → `CandidateProfile`**. Recruiters compare many candidates, so every CV needs the same validated fields (experience, seniority, skills) that code can sort and filter.
+
+Implementation:
+- `CandidateProfile` Pydantic model with 10 fields: 4 lists (`technical_skills`, `education`, `key_strengths`, `missing_information`) and constrained fields (`seniority_level: Literal["Junior", "Mid", "Senior"]`, `experience_years` 0-60, `min_length` on the summary and strengths). Each `Field(description=...)` is written as an instruction to the model.
+- Agent built with `output_type=CandidateProfile`, so `result.output` is a validated model instance, not a string.
+- `@agent.output_validator` raises `ModelRetry` for rules the schema can't express: no empty or duplicate list items, "Senior" needs at least 2 years of experience, and `candidate_age` must be stated explicitly in the CV (the CV text is passed as `deps`), so the model can't guess it.
+- `to_markdown()` builds the report in code by looping over the list fields; the LLM never writes Markdown.
+- Reuses the Session 03 guardrails, adapted for CVs: prompt-injection check, `<cv>` delimiters, PII masking that keeps employment dates such as `2019-2023`, and a PII-masked `agent.log`.
+- Friendly handling of API errors (401, 429, network) and of `UnexpectedModelBehavior` when retries run out.
+- Each CV is screened on its own (no shared history). Input comes from a file or a pasted multi-line CV ending with `END`.
+
+**Technologies:**
+- Python
+- pydantic-ai (`output_type`, `output_validator`, `ModelRetry`)
+- Pydantic
+- Groq API
+- Python Dotenv
+
+**Deliverables:**
+- `cv_screener_agent.py`: the agent, output validator and CLI.
+- `output_validation.py`: the `CandidateProfile` model and `to_markdown()`.
+- `prompts.py`, `guardrails.py`, `llm.py`: the system prompt, guardrails and Groq model.
+- `sample_cv.txt`: the input used for the run.
+- `candidate_profile.json`: the validated output (`model_dump_json(indent=2)`).
+- `candidate_report.md`: the Markdown report generated from it.
+- `session-04-task.ipynb`: the course notebook version of the task.
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
@@ -130,8 +165,9 @@ Results: the hardened agent followed the template on 9/9 inputs (weak: 0/9), blo
 | Google Gemini | LLM integration |
 | Google Gen AI SDK | API communication |
 | Groq | Free hosted LLMs (Session 02) |
-| pydantic-ai | Agent framework (Sessions 02-03) |
-| Regex guardrails | Prompt-injection blocking and PII masking (Session 03) |
+| pydantic-ai | Agent framework (Sessions 02-04) |
+| Pydantic | Validated structured outputs (Session 04) |
+| Regex guardrails | Prompt-injection blocking and PII masking (Sessions 03-04) |
 | python-dotenv | Environment variable management |
 | Git & GitHub | Version control and documentation |
 
@@ -167,6 +203,18 @@ kayfa_Labs/
 │   ├── NOTE.md
 │   └── .env.example
 │
+├── session-04/
+│   ├── cv_screener_agent.py
+│   ├── output_validation.py
+│   ├── guardrails.py
+│   ├── llm.py
+│   ├── prompts.py
+│   ├── sample_cv.txt
+│   ├── candidate_profile.json
+│   ├── candidate_report.md
+│   ├── session-04-task.ipynb
+│   └── .env.example
+│
 ├── .gitignore
 └── README.md
 ```
@@ -198,7 +246,7 @@ python -m venv .venv
 
 ```bash
 pip install google-genai python-dotenv          # Session 01
-pip install "pydantic-ai-slim[groq]" python-dotenv  # Sessions 02-03
+pip install "pydantic-ai-slim[groq]" python-dotenv  # Sessions 02-04
 ```
 
 ### 5. Configure environment variables
@@ -207,7 +255,7 @@ Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_api_key_here   # Session 01
-GROQ_API_KEY=your_api_key_here     # Sessions 02-03
+GROQ_API_KEY=your_api_key_here     # Sessions 02-04
 ```
 
 Never commit your `.env` file or expose your API key.
@@ -227,6 +275,10 @@ python guardrails.py                      # run the guardrail regex tests (no LL
 python coach_agent.py                     # choose Weak Agent or Hardened Agent
 python coach_agent.py hardened            # start Hardened Agent directly
 python compare_agents.py                  # before/after test -> test_results.md
+
+cd ../session-04
+python cv_screener_agent.py sample_cv.txt # screen one CV -> candidate_profile.json + candidate_report.md
+python cv_screener_agent.py               # paste a CV, then type END on its own line
 ```
 
 ## 🔐 Security
@@ -235,6 +287,7 @@ python compare_agents.py                  # before/after test -> test_results.md
 - `.env` files must never be committed.
 - Sensitive credentials must not appear in screenshots or source code.
 - Session 03 adds input guardrails against prompt injection and masks personal data (cards, emails, phones) before it reaches the model or the log file.
+- Session 04 reuses those guardrails for CVs, keeps employment dates unmasked, and keeps its runtime `agent.log` out of Git.
 
 ## 📈 My Learning Philosophy
 
