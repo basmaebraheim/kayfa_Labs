@@ -1,0 +1,26 @@
+{
+  "candidate_name": "Mona Adel",
+  "current_job_title": "Data Analyst",
+  "candidate_age": 50,
+  "experience_years": 4.0,
+  "seniority_level": "Mid",
+  "technical_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "forecasting"
+  ],
+  "education": [
+    "BSc Statistics, Cairo University"
+  ],
+  "key_strengths": [
+    "Led a dashboard project used by 40 managers",
+    "Proficient in SQL, Python, and Power BI for data analysis and forecasting"
+  ],
+  "professional_summary": "Mona Adel is an experienced Data Analyst with four years of focused work in logistics, utilizing SQL, Python, and Power BI to deliver forecasting insights. She successfully led a dashboard project adopted by 40 managers, demonstrating strong analytical and visualization skills. Her academic background in statistics supports her data‑driven approach.",
+  "missing_information": [
+    "No information on additional work experience prior to 2020",
+    "No certifications or professional training listed",
+    "No details on specific achievements or impact metrics beyond dashboard usage"
+  ]
+}

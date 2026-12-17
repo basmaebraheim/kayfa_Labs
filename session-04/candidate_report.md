@@ -1,16 +1,12 @@
 # Candidate Profile Report
 
----
-
 ## 1. Candidate Information
 
 - **Full Name:** Mona Adel
-- **Age:** 30.0 years
+- **Age:** 50 years
 - **Current / Most Recent Job Title:** Data Analyst
-- **Total Professional Experience:** 7.0 years
-- **Seniority Level:** Senior
-
----
+- **Total Professional Experience:** 4 years
+- **Seniority Level:** Mid
 
 ## 2. Technical Skills
 
@@ -18,45 +14,31 @@
 - Python
 - Power BI
 - forecasting
-- data visualization
-- dashboard development
-
----
 
 ## 3. Education & Certifications
 
 - BSc Statistics, Cairo University
 
----
-
 ## 4. Key Strengths
 
-- Deep analytical expertise with extensive logistics data analysis experience
-- Advanced proficiency in SQL, Python, and Power BI for data extraction, modeling, and visualization
-- Leadership of a dashboard project used by 40 managers
-
----
+- Led a dashboard project used by 40 managers
+- Proficient in SQL, Python, and Power BI for data analysis and forecasting
 
 ## 5. Professional Summary
 
-Mona Adel is a senior data analyst with extensive experience in logistics, leveraging a strong statistical background and expertise in SQL, Python, and Power BI to deliver actionable insights and enterprise‑wide dashboards, demonstrating leadership and impact across large teams.
-
----
+Mona Adel is an experienced Data Analyst with four years of focused work in logistics, utilizing SQL, Python, and Power BI to deliver forecasting insights. She successfully led a dashboard project adopted by 40 managers, demonstrating strong analytical and visualization skills. Her academic background in statistics supports her data‑driven approach.
 
 ## 6. Missing or Unclear Information
 
-- Exact age (required range 25‑40)
-- Additional certifications or training beyond the BSc
-- Details of recent responsibilities, team size, or managerial roles
-- Exposure to cloud platforms, big‑data technologies, or version‑control systems
-
----
+- No information on additional work experience prior to 2020
+- No certifications or professional training listed
+- No details on specific achievements or impact metrics beyond dashboard usage
 
 ## 7. Screening Conclusion
 
 - **Candidate:** Mona Adel
-- **Seniority:** Senior
-- **Experience:** 7.0 years
-- **Technical Skills Count:** 6
+- **Seniority:** Mid
+- **Experience:** 4 years
+- **Technical Skills Count:** 4
 
 > This report is based only on the information extracted from the CV. Final hiring decisions should be made by a human recruiter.
