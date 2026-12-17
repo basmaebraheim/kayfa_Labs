@@ -1,0 +1,44 @@
+KAYFA ACADEMY — AGENTIC AI DIPLOMA
+Session 04 — Structured Outputs with Pydantic AI
+==============================================================================
+
+4. WEEKLY PRACTICAL TASK 4 — SCHEMA-VALIDATED AGENT
+===================================================
+
+Task 4 — Schema-validated agent (Difficulty: Intermediate−)
+-----------------------------------------------------------
+Context. Your Task 2 agent talks well, but programs can't rely on free text. This week your agent
+returns a validated object that code can trust, plus a human-friendly report.
+
+Requirements
+
+[ ] Pick a domain: CV screener → CandidateProfile, review analyzer → ReviewAnalysis, feedback classifier → FeedbackSummary, or your own (one sentence on why).
+[ ] Define a Pydantic model with at least 4 fields, including one list and one constrained field (Field(...) limits or a Literal).
+[ ] Build an agent with output_type= that returns the model as validated output.
+[ ] Write a to_markdown() function that renders the result as a Markdown report.
+[ ] Load your API key from .env; no keys in code.
+[ ] Recommended: one @agent.output_validator that raises ModelRetry for a rule of your choice.
+
+Deliverables: your .py file(s) + one run showing the validated JSON (model_dump_json(indent=2))
+and its Markdown report (the .md file or a screenshot of the preview).
+
+Due: before Session 5.
+
+Grading rubric
+--------------
+
+| Criterion | Points | What earns full marks |
+|---|---|---|
+| It works | 4 | Runs end to end; result.output is an instance of the model (not a string); the Markdown is generated from that object |
+| Requirements met | 3 | ≥ 4 fields incl. a list and a constrained field; output_type used; to_markdown() present |
+| Code quality | 2 | Clear model and field names, helpful Field(description=...), small functions, no hard-coded secrets |
+| Submission complete | 1 | Code + validated JSON + Markdown report included |
+
+Hints
+-----
+
+- Design the model first, on paper: what would a program need from this answer? Every field should have a consumer.
+- Use Literal[...] for anything that looks like a category. It is the easiest constraint to add and the most useful one.
+- Write field descriptions as instructions to the model ("2-3 sentences", "one word", "0-10 score").
+- If you keep hitting retry limits, your constraints may contradict your prompt. Read the retry messages in result.all_messages().
+- Build to_markdown() by looping over lists; don't ask the LLM to write the Markdown.

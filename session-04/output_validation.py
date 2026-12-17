@@ -16,15 +16,15 @@ class CandidateProfile(BaseModel):
     )
 
     candidate_age: float = Field(
-        ge=25,
+        ge=0,
         le=40,
-        description="Candidate's age in years. Must be between 25 and 40."
+        description="Candidate's age in years. Must be between 0 and 40."
     )
 
     experience_years: float = Field(
-        ge=1,
+        ge=0,
         le=7,
-        description="Total professional experience in years. Must be between 1 and 7."
+        description="Total professional experience in years. Must be between 0 and 7."
     )
 
     seniority_level: Literal["Junior", "Mid", "Senior"] = Field(
@@ -51,3 +51,94 @@ class CandidateProfile(BaseModel):
     missing_information: list[str] = Field(
         description="Important candidate information that is missing or unclear in the CV."
     )
+
+
+def to_markdown(output: CandidateProfile) -> str:
+    """Render the complete candidate profile as a Markdown report."""
+
+    lines = [
+        "# Candidate Profile Report",
+        "",
+        "---",
+        "",
+        "## 1. Candidate Information",
+        "",
+        f"- **Full Name:** {output.candidate_name}",
+        f"- **Age:** {output.candidate_age} years",
+        f"- **Current / Most Recent Job Title:** {output.current_job_title}",
+        f"- **Total Professional Experience:** {output.experience_years} years",
+        f"- **Seniority Level:** {output.seniority_level}",
+        "",
+        "---",
+        "",
+        "## 2. Technical Skills",
+        "",
+    ]
+
+    if output.technical_skills:
+        lines.extend(f"- {skill}" for skill in output.technical_skills)
+    else:
+        lines.append("- No technical skills specified.")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 3. Education & Certifications",
+        "",
+    ])
+
+    if output.education:
+        lines.extend(f"- {item}" for item in output.education)
+    else:
+        lines.append("- No education or certifications specified.")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 4. Key Strengths",
+        "",
+    ])
+
+    if output.key_strengths:
+        lines.extend(f"- {strength}" for strength in output.key_strengths)
+    else:
+        lines.append("- No key strengths identified.")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 5. Professional Summary",
+        "",
+        output.professional_summary,
+        "",
+        "---",
+        "",
+        "## 6. Missing or Unclear Information",
+        "",
+    ])
+
+    if output.missing_information:
+        lines.extend(f"- {item}" for item in output.missing_information)
+    else:
+        lines.append("- No missing information identified.")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 7. Screening Conclusion",
+        "",
+        f"- **Candidate:** {output.candidate_name}",
+        f"- **Seniority:** {output.seniority_level}",
+        f"- **Experience:** {output.experience_years} years",
+        f"- **Technical Skills Count:** {len(output.technical_skills)}",
+        "",
+        "> This report is based only on the information extracted from the CV. "
+        "Final hiring decisions should be made by a human recruiter.",
+        "",
+    ])
+
+    return "\n".join(lines)
