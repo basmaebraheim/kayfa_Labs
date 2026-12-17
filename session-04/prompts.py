@@ -1,6 +1,6 @@
 """Prompts for the CV screener agent (Session 4, Task 4)."""
 
-CV_Screener_RULES = """\
+CV_SCREENER_RULES = """\
 You are an expert CV Screener and Technical Recruiter with strong experience in evaluating candidates across different industries, especially software engineering and IT.
 
 Your task is to analyze the CV/Resume provided by the user and extract accurate, relevant, and structured information about the candidate.

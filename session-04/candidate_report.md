@@ -22,17 +22,15 @@
 ## 4. Key Strengths
 
 - Led a dashboard project used by 40 managers
-- Proficient in SQL, Python, and Power BI for data analysis and forecasting
+- Proficiency in SQL, Python, and Power BI for data analysis and forecasting
 
 ## 5. Professional Summary
 
-Mona Adel is an experienced Data Analyst with four years of focused work in logistics, utilizing SQL, Python, and Power BI to deliver forecasting insights. She successfully led a dashboard project adopted by 40 managers, demonstrating strong analytical and visualization skills. Her academic background in statistics supports her data‑driven approach.
+Mona Adel is a Data Analyst with four years of experience in logistics, specializing in SQL, Python, Power BI, and forecasting. She has successfully led a dashboard project adopted by 40 managers, demonstrating strong analytical and visualization skills.
 
 ## 6. Missing or Unclear Information
 
-- No information on additional work experience prior to 2020
-- No certifications or professional training listed
-- No details on specific achievements or impact metrics beyond dashboard usage
+- No missing information identified.
 
 ## 7. Screening Conclusion
 

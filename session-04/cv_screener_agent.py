@@ -1,5 +1,8 @@
 """CV screener: returns a validated CandidateProfile plus a Markdown report (Session 4, Task 4).
 
+Domain: CV screener -> CandidateProfile. Recruiters compare many candidates, so they need the same
+validated fields (experience, seniority, skills) for every CV that code can sort and filter, not free text.
+
 Run:  python cv_screener_agent.py cv.txt     -> screen one CV from a file
       python cv_screener_agent.py            -> paste a CV, finish with a line containing only END
 Each run writes candidate_profile.json and candidate_report.md, and logs to agent.log with personal data masked.
@@ -18,7 +21,7 @@ from pydantic_ai.exceptions import ModelAPIError, ModelHTTPError, UnexpectedMode
 from guardrails import check_input, mask_pii
 from llm import model
 from output_validation import CandidateProfile, to_markdown
-from prompts import BLOCKED_REPLY, CV_Screener_RULES, wrap_cv
+from prompts import BLOCKED_REPLY, CV_SCREENER_RULES, wrap_cv
 
 LOG_FILE = "agent.log"
 JSON_FILE = "candidate_profile.json"
@@ -39,10 +42,20 @@ agent = Agent(
     model,
     output_type=CandidateProfile,
     deps_type=str,
-    system_prompt=CV_Screener_RULES,
+    system_prompt=CV_SCREENER_RULES,
     name="cv_screener",
     retries=2,
 )
+
+
+def age_is_stated(age: int, cv_text: str) -> bool:
+    """True if the CV states this age explicitly: 'Age: 30', 'aged 30', '30 years old', '30 y/o'."""
+    patterns = [
+        rf"\bage[ds]?\b\W{{0,3}}{age}\b",          # Age 30 / Age: 30 / aged 30
+        rf"\b{age}[\s-]*(years?|yrs?)[\s-]*old\b",     # 30 years old / 30-year-old
+        rf"\b{age}\s*y/?o\b",                       # 30 y/o, 30yo
+    ]
+    return any(re.search(pattern, cv_text, re.IGNORECASE) for pattern in patterns)
 
 
 @agent.output_validator
@@ -63,7 +76,7 @@ def check_output(ctx: RunContext[str], output: CandidateProfile) -> CandidatePro
         raise ModelRetry("technical_skills contains duplicates. List each skill only once.")
 
     # Stops the model from guessing an age (seen in agent.log before this rule existed).
-    if output.candidate_age is not None and not re.search(rf"\b{output.candidate_age}\b", ctx.deps):
+    if output.candidate_age is not None and not age_is_stated(output.candidate_age, ctx.deps):
         raise ModelRetry(
             f"candidate_age={output.candidate_age} is not stated in the CV. "
             "Set candidate_age to null unless the CV states the age explicitly."
@@ -74,7 +87,6 @@ def check_output(ctx: RunContext[str], output: CandidateProfile) -> CandidatePro
             "seniority_level 'Senior' is inconsistent with under 2 years of experience. "
             "Re-check experience_years against the CV, or lower the seniority level."
         )
-     
     return output
 
 

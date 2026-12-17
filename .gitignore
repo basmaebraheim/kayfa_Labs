@@ -18,3 +18,5 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# Session 4 runtime log (contains CV text)
+session-04/agent.log
